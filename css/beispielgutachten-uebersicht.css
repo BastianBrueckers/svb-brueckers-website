@@ -48,5 +48,5 @@
 @media (min-width:900px){
   .examples-case-octavia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .examples-case-octavia .examples-case-image{display:flex;align-items:center;background:var(--primary)}
-  .examples-case-octavia .examples-case-image img{aspect-ratio:auto;object-fit:contain}
+  .examples-case-octavia .examples-case-image img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-fit:cover}
 }
