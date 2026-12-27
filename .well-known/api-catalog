@@ -1,0 +1,20 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://svb-brueckers.de/.well-known/search",
+      "service-desc": [
+        {
+          "href": "https://svb-brueckers.de/such-api/openapi.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://svb-brueckers.de/such-api/",
+          "type": "text/html",
+          "hreflang": ["de"]
+        }
+      ]
+    }
+  ]
+}

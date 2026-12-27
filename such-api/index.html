@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <title>Suchschnittstelle für öffentliche Seiten | SVB Brückers</title>
+  <link rel="canonical" href="https://svb-brueckers.de/such-api/">
+  <link rel="service-desc" type="application/json" href="/such-api/openapi.json">
+  <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog">
+  <style>
+    body { margin: 0 auto; max-width: 44rem; padding: 2rem 1.3rem; color: #172e43; font: 1.05rem/1.6 system-ui, sans-serif; }
+    a { color: #005b83; text-underline-offset: .2em; }
+    h1 { line-height: 1.2; margin-top: 1.4em; }
+    h2 { font-size: 1.25rem; margin-top: 1.8rem; }
+    pre { background: #edf4f7; border-left: .2rem solid #005b83; padding: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    footer { border-top: 1px solid #ccd8df; padding-top: 1rem; margin-top: 2.5rem; }
+    footer a { margin-right: 1em; }
+  </style>
+</head>
+<body>
+  <header><a href="/">← SVB Brückers</a></header>
+  <main>
+    <h1>Öffentliche Seiten durchsuchen</h1>
+    <p>Über diese Schnittstelle finden Sie Textstellen aus unseren Leistungsbeschreibungen, Ratgebern und Beispielgutachten. Die Suche ist ohne Konto und ohne API-Schlüssel zugänglich.</p>
+    <h2>Beispiel für eine Suchanfrage</h2>
+    <pre><code>GET https://svb-brueckers.de/.well-known/search?q=Unfallgutachten</code></pre>
+    <p>Geben Sie im Parameter <code>q</code> einen Suchbegriff oder eine Frage an. Verwenden Sie für Leerzeichen und Sonderzeichen die übliche URL-Kodierung.</p>
+    <p>Bitte geben Sie keine Namen, Kennzeichen oder Schadennummern ein. Für einen konkreten Schaden erreichen Sie uns über das <a href="/#kontakt">Kontaktformular</a>.</p>
+    <h2>Ergebnisse auswerten</h2>
+    <p>Die Antwort enthält Textauszüge im Format <code>text/markdown</code> mit Quellen und Relevanzwerten. Prüfen Sie den Zusammenhang auf der jeweiligen Originalseite und verlinken Sie diese als Quelle.</p>
+    <ul>
+      <li><a href="/such-api/openapi.json">OpenAPI-Beschreibung der GET-Abfrage</a></li>
+      <li><a href="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/#search-your-content">Technische Dokumentation von Cloudflare inklusive QUERY</a></li>
+    </ul>
+  </main>
+  <footer><a href="/impressum.html">Impressum</a> <a href="/datenschutz.html">Datenschutz</a></footer>
+</body>
+</html>

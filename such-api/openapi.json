@@ -1,0 +1,36 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SVB Brückers – Suche auf der Website",
+    "version": "1.0.0",
+    "description": "Liest passende Auszüge aus öffentlich zugänglichen Seiten des Ingenieurbüros Brückers. Nur allgemeine Suchbegriffe verwenden. Keine persönlichen Daten, Kennzeichen oder Schadennummern eingeben."
+  },
+  "servers": [{ "url": "https://svb-brueckers.de" }],
+  "externalDocs": { "url": "https://svb-brueckers.de/such-api/" },
+  "security": [],
+  "paths": {
+    "/.well-known/search": {
+      "get": {
+        "operationId": "searchPublicPages",
+        "summary": "Öffentliche Seiten zu Kfz-Gutachten durchsuchen",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Suchbegriff oder Frage zu den veröffentlichten Inhalten",
+            "schema": { "type": "string", "minLength": 1 },
+            "example": "Unfallgutachten"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Suchergebnisse im Markdown-Format mit Quellenangaben",
+            "content": { "text/markdown": { "schema": { "type": "string" } } }
+          },
+          "default": { "description": "Die Suchanfrage konnte nicht verarbeitet werden." }
+        }
+      }
+    }
+  }
+}

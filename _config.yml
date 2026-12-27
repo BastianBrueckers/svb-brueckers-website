@@ -1,0 +1,3 @@
+# GitHub Pages skips directories starting with a dot unless explicitly included.
+include:
+  - .well-known
