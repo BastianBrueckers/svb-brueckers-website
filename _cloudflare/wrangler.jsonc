@@ -1,0 +1,20 @@
+{
+  "name": "svb-agent-discovery",
+  "main": "worker.js",
+  "compatibility_date": "2026-07-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "https://svb-brueckers.de/", "zone_name": "svb-brueckers.de" },
+    { "pattern": "https://svb-brueckers.de/index.html*", "zone_name": "svb-brueckers.de" },
+    { "pattern": "https://svb-brueckers.de/.well-known/api-catalog*", "zone_name": "svb-brueckers.de" },
+    { "pattern": "https://svb-brueckers.de/leistungen/*", "zone_name": "svb-brueckers.de" },
+    { "pattern": "https://svb-brueckers.de/ihre-vorteile/*", "zone_name": "svb-brueckers.de" },
+    { "pattern": "https://svb-brueckers.de/so-funktioniert-es/*", "zone_name": "svb-brueckers.de" },
+    { "pattern": "https://svb-brueckers.de/erfahrungen/*", "zone_name": "svb-brueckers.de" },
+    { "pattern": "https://svb-brueckers.de/faq/*", "zone_name": "svb-brueckers.de" },
+    { "pattern": "https://svb-brueckers.de/beispielgutachten/*", "zone_name": "svb-brueckers.de" },
+    { "pattern": "https://svb-brueckers.de/ratgeber/*", "zone_name": "svb-brueckers.de" },
+    { "pattern": "https://svb-brueckers.de/such-api/*", "zone_name": "svb-brueckers.de" }
+  ]
+}
