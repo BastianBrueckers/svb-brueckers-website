@@ -44,15 +44,15 @@ async function markdown(response, path) {
       const tag = el.tagName;
       const cls = el.getAttribute('class') || '';
       if (el.hasAttribute('data-130-calculator')) {
-        return el.replace('\n\n[Interaktiven Kostenrechner im Browser öffnen](' + page + ')\n\n');
+        return void el.replace('\n\n[Interaktiven Kostenrechner im Browser öffnen](' + page + ')\n\n');
       }
       if (skip.has(tag) || ignoreClass.test(cls) || el.getAttribute('aria-hidden') === 'true' ||
           (el.hasAttribute('hidden') && !cls.split(/\s+/).includes('faq-panel')) ||
-          (tag === 'button' && !cls.includes('faq-trigger'))) return el.remove();
-      if (el.canHaveContent === false || /^(?:area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/.test(tag)) {
-        if (tag === 'br') return el.replace('\n');
-        if (tag === 'img' && el.getAttribute('alt')) return el.replace(' ' + el.getAttribute('alt') + ' ');
-        return el.remove();
+          (tag === 'button' && !cls.includes('faq-trigger'))) return void el.remove();
+      if (/^(?:area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/.test(tag)) {
+        if (tag === 'br') return void el.replace('\n');
+        if (tag === 'img' && el.getAttribute('alt')) return void el.replace(' ' + el.getAttribute('alt') + ' ');
+        return void el.remove();
       }
       let start = '', end = '';
       if (/^h[1-6]$/.test(tag)) { start = '\n\n' + '#'.repeat(+tag[1]) + ' '; end = '\n\n'; }
