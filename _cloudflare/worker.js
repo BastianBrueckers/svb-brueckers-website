@@ -43,6 +43,10 @@ async function markdown(response, path) {
     element(el) {
       const tag = el.tagName;
       const cls = el.getAttribute('class') || '';
+      // The email protection page needs JavaScript. Keep the address protected.
+      if (tag === 'a' && el.getAttribute('href')?.startsWith('/cdn-cgi/l/email-protection')) {
+        return void el.replace('[Über das Kontaktformular schreiben](' + ORIGIN + '/#kontakt)');
+      }
       if (el.hasAttribute('data-130-calculator')) {
         return void el.replace('\n\n[Interaktiven Kostenrechner im Browser öffnen](' + page + ')\n\n');
       }

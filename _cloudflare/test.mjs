@@ -27,7 +27,9 @@ const opt = { modules:true, compatibilityDate:config.compatibility_date,
     if (req.headers.has('If-None-Match')) return new Response(null,{status:304, headers});
     if (pathname === '/ratgeber/nicht-da/') return new Response('Seite fehlt',{status:404});
     const body = pathname === catalog ? file(catalog.slice(1)) : (pages.get(pathname) || 'Original');
-    return new Response(req.method === 'HEAD' ? null : body, {headers});
+    const served = search === '?protected' ? body.replace('</body>',
+      '<a href="/cdn-cgi/l/email-protection#example"><span class="__cf_email__">[email protected]</span></a></body>') : body;
+    return new Response(req.method === 'HEAD' ? null : served, {headers});
   }
 };
 const mf = new Miniflare(opt);
@@ -71,6 +73,9 @@ try {
     assert.equal(await untouched.text(),'Original');
     assert.equal(untouched.headers.get('Link'),link);
   }
+  const protectedMd = await (await get('/?protected',md)).text();
+  assert.match(protectedMd,/Über das Kontaktformular schreiben/);
+  assert.doesNotMatch(protectedMd,/email protected|email-protection/);
   const conditional = {'If-None-Match':'"origin"'};
   assert.equal((await get('/',conditional)).status,304);
   assert.match((await get('/',{...md,...conditional})).headers.get('Content-Type'),/^text\/markdown/);
