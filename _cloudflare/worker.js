@@ -11,7 +11,7 @@ const LINKS = [
 ].join(', ');
 
 // Limit negotiation to static public information. No statistics, files or form submissions.
-const PAGE = /^\/(?:(?:leistungen|ihre-vorteile|so-funktioniert-es|erfahrungen|faq|such-api)\/|(?:beispielgutachten|ratgeber)\/(?:[A-Za-z0-9_-]+\/)?)?(?:index\.html)?$/;
+const PAGE = /^\/(?:(?:leistungen|ihre-vorteile|so-funktioniert-es|erfahrungen|faq|ueber-mich|such-api)\/|(?:beispielgutachten|ratgeber)\/(?:[A-Za-z0-9_-]+\/)?)?(?:index\.html)?$/;
 
 function wantsMarkdown(accept) {
   let md = 0, html = 0;
@@ -112,6 +112,7 @@ export default {
     const original = await fetch(req);
     if (original.headers.has('cf-mitigated') || (original.status !== 200 && original.status !== 304)) return original;
     const headers = new Headers(original.headers);
+    if (path.startsWith('/ueber-mich/')) headers.set('X-Robots-Tag', 'noindex, follow');
     if (path === CATALOG) {
       if (original.status === 304) return original;
       if (/text\/html/i.test(headers.get('content-type'))) return original;

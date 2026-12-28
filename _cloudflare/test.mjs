@@ -8,7 +8,7 @@ const file = name => readFileSync(new URL(name, root), 'utf8');
 const config = JSON.parse(file('_cloudflare/wrangler.jsonc'));
 const base = 'https://svb-brueckers.de';
 const sitemap = Array.from(file('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g), m => m[1]);
-const pages = new Map([...sitemap, base+'/such-api/'].map(url => {
+const pages = new Map([...sitemap, base+'/such-api/', base+'/ueber-mich/'].map(url => {
   const path = new URL(url).pathname;
   return [path, file(path.slice(1)+'index.html')];
 }));
@@ -47,6 +47,11 @@ try {
     assert.equal(result.headers.get('Cache-Control'),'private, no-store');
     assert.equal(result.headers.get('ETag'), null);
     const text = await result.text();
+    if (path === '/ueber-mich/') {
+      assert.match(text, /Fluidsimulation/);
+      assert.match(original, /name="robots" content="noindex,follow"/);
+      for (const response of [html, result]) assert.equal(response.headers.get('X-Robots-Tag'), 'noindex, follow');
+    }
     assert.match(text,/^# .+/m,path);
     assert.doesNotMatch(text,/<!doctype|<!--|<\/?(?:html|script|form|head|style|input|svg|iframe)\b|googletagmanager|dataLayer|formspree|\uFFFD/i,path);
     if (path === '/') {

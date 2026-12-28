@@ -12,6 +12,7 @@
     { "pattern": "https://svb-brueckers.de/ihre-vorteile/*", "zone_name": "svb-brueckers.de" },
     { "pattern": "https://svb-brueckers.de/so-funktioniert-es/*", "zone_name": "svb-brueckers.de" },
     { "pattern": "https://svb-brueckers.de/erfahrungen/*", "zone_name": "svb-brueckers.de" },
+    { "pattern": "https://svb-brueckers.de/ueber-mich/*", "zone_name": "svb-brueckers.de" },
     { "pattern": "https://svb-brueckers.de/faq/*", "zone_name": "svb-brueckers.de" },
     { "pattern": "https://svb-brueckers.de/beispielgutachten/*", "zone_name": "svb-brueckers.de" },
     { "pattern": "https://svb-brueckers.de/ratgeber/*", "zone_name": "svb-brueckers.de" },
