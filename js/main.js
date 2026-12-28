@@ -159,7 +159,7 @@ function initUnifiedMobileMenu() {
             '<a href="/leistungen/">Leistungen</a><a href="/beispielgutachten/">Beispielgutachten</a><a href="/so-funktioniert-es/">So funktioniert’s</a><a href="/ihre-vorteile/">Ihre Vorteile</a>' +
           '</div></details>' +
           '<details class="desktop-nav-group" open><summary>Über mich<span class="desktop-group-symbol" aria-hidden="true"></span></summary><div>' +
-            '<a href="/#ueber-mich">Über mich</a><a href="/erfahrungen/">Kundenstimmen</a><a href="/#einzugsgebiet">Einzugsgebiet</a>' +
+            '<a href="/ueber-mich/">Über mich</a><a href="/erfahrungen/">Kundenstimmen</a><a href="/#einzugsgebiet">Einzugsgebiet</a>' +
           '</div></details>' +
           '<details class="desktop-nav-group" open><summary>Soforthilfe<span class="desktop-group-symbol" aria-hidden="true"></span></summary><div>' +
             '<a href="/faq/">FAQ</a><a href="/ratgeber/">Ratgeber</a><a href="/ratgeber/130-prozent-rechner/">130%-Rechner</a><a href="/#kontakt">Kontakt</a>' +
@@ -259,7 +259,7 @@ function initUnifiedMobileMenu() {
           '<span>Über mich</span><span class="nav-group-symbol" aria-hidden="true">+</span>' +
         '</button>' +
         '<div class="nav-submenu" id="nav-about-submenu"><div class="nav-submenu-inner">' +
-          '<a data-menu-link href="/#ueber-mich">Über mich</a>' +
+          '<a data-menu-link href="/ueber-mich/">Über mich</a>' +
           '<a data-menu-link href="/ihre-vorteile/">Ihre Vorteile</a>' +
           '<a data-menu-link href="/#einzugsgebiet">Einzugsgebiet / Vor-Ort-Service</a>' +
         '</div></div>' +
