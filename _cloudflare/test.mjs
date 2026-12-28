@@ -49,6 +49,9 @@ try {
     const text = await result.text();
     if (path === '/ueber-mich/') {
       assert.match(text, /Fluidsimulation/);
+      assert.match(text, /^- 2002–2004$/m);
+      assert.doesNotMatch(text, /^-\s*$/m);
+      assert.match(text, /Francesco M\. Unfallgutachten — Stuttgart-Sillenbuch Google-Bewertung/);
       assert.match(original, /name="robots" content="noindex,follow"/);
       for (const response of [html, result]) assert.equal(response.headers.get('X-Robots-Tag'), 'noindex, follow');
     }
