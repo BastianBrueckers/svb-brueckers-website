@@ -51,7 +51,9 @@ try {
       assert.match(text, /Fluidsimulation/);
       assert.match(text, /^- 2002–2004$/m);
       assert.doesNotMatch(text, /^-\s*$/m);
-      assert.match(text, /Francesco M\. Unfallgutachten — Stuttgart-Sillenbuch Google-Bewertung/);
+      for (const content of [original, text]) {
+        assert.doesNotMatch(content, /Was meine Kunden sagen|Weitere Erfahrungen ansehen|Google-Bewertung/);
+      }
       assert.match(original, /name="robots" content="noindex,follow"/);
       for (const response of [html, result]) assert.equal(response.headers.get('X-Robots-Tag'), 'noindex, follow');
     }

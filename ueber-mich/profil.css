@@ -60,8 +60,6 @@
 .reports h3 { margin: 0 0 12px; }
 .reports strong { margin-top: auto; padding-top: 18px; color: var(--primary); }
 .reports a:hover strong { text-decoration: underline; }
-.profile .testimonial .stars { color: #9c4a12; }
-.profile .experience-review-author small { color: var(--text-light); }
 .profile summary { list-style: none; justify-content: space-between; font-size: 1.09rem; color: var(--primary); }
 .profile summary::-webkit-details-marker { display:none; }
 .profile summary::after { content: "+"; color: #a74c13; font-size: 1.5rem; line-height: 1; }
