@@ -86,7 +86,7 @@ function initUnifiedMobileMenu() {
       currentKind = 'location';
       var marker = 70 + Math.min(window.innerHeight * 0.2, 160);
       var sections = [
-        ['#ueber-mich', '/#ueber-mich'],
+        ['#ueber-mich', '/ueber-mich'],
         ['.experience-home-teaser', '/erfahrungen'],
         ['#leistungen', '/leistungen'],
         ['#beispielgutachten', '/beispielgutachten'],
@@ -148,7 +148,7 @@ function initUnifiedMobileMenu() {
         '<a href="/leistungen/">Leistungen</a>' +
         '<a href="/beispielgutachten/">Beispielgutachten</a>' +
         '<a href="/so-funktioniert-es/">So funktioniert’s</a>' +
-        '<a href="/#ueber-mich">Über mich</a>' +
+        '<a href="/ueber-mich/">Über mich</a>' +
         '<a href="/erfahrungen/">Kundenstimmen</a>' +
         '<a href="/#kontakt">Kontakt</a>' +
       '</div>' +
