@@ -936,9 +936,22 @@ img {
   padding-block: 56px;
 }
 
+.about-profile-row {
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.about-profile-row .about-trust-title {
+  margin: 0 auto 0 0;
+}
+
 .about-profile-link {
   gap: 14px;
-  margin-top: 24px;
   border-radius: 999px;
   background: var(--primary);
   color: white;
