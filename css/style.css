@@ -936,6 +936,38 @@ img {
   padding-block: 56px;
 }
 
+.about-profile-link {
+  gap: 14px;
+  margin-top: 24px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 6px 16px rgba(26, 54, 93, 0.16);
+}
+
+.about-profile-link:hover {
+  background: var(--primary-light);
+  color: white;
+}
+
+.about-profile-link:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 4px;
+}
+
+.about-profile-link svg {
+  color: #ffd4af;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-profile-link svg { transition: transform 0.2s ease; }
+  .about-profile-link:hover svg { transform: translateX(4px); }
+}
+
+@media (max-width: 480px) {
+  .about-profile-link { width: 100%; padding-inline: 12px; }
+}
+
 .about-grid {
   display: grid;
   grid-template-columns: 300px 1fr;
