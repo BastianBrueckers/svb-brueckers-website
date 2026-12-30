@@ -48,10 +48,12 @@ try {
     assert.equal(result.headers.get('ETag'), null);
     const text = await result.text();
     if (path === '/ueber-mich/') {
-      assert.match(text, /Fluidsimulation/);
+      assert.match(text, /GTÜ Gesellschaft für Technische Überwachung/);
+      assert.match(text, /Eigenes Ingenieur- und Sachverständigenbüro/);
       assert.match(text, /^- 2002–2004$/m);
       assert.doesNotMatch(text, /^-\s*$/m);
       for (const content of [original, text]) {
+        assert.doesNotMatch(content, /Fluidsimulation|Seit November 2026/);
         assert.doesNotMatch(content, /Was meine Kunden sagen|Weitere Erfahrungen ansehen|Google-Bewertung/);
       }
       assert.match(original, /name="robots" content="noindex,follow"/);
